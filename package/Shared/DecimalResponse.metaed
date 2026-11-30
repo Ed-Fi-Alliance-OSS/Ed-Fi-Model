@@ -1,5 +1,5 @@
 Shared Decimal DecimalResponse
     documentation "The decimal response to the question."
-    total digits 10
-    decimal places 3
+    total digits 11
+    decimal places 4
     min value 0
