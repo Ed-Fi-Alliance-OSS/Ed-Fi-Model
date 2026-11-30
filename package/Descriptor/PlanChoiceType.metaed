@@ -1,0 +1,2 @@
+Descriptor PlanChoiceType
+    documentation "The kind of selection recorded in a graduation plan, such as a career cluster, major, or post-secondary plan."
