@@ -29,7 +29,7 @@ function Get-GitStatus {
     )
 
     $hasChanges = $false
-    $gitStatus = Invoke-Execute { git -C $edfiStandardRepoPath status --porcelain }
+    $gitStatus = Invoke-Execute { git -C $edfiStandardRepoPath status --porcelain -- Schemas/Bulk }
     if (-not [string]::IsNullOrWhiteSpace($gitStatus)) {
         $hasChanges = $true
     }
