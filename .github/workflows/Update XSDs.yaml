@@ -118,6 +118,7 @@ jobs:
         Write-Output "HEAD_BRANCH_NAME=$($gitStatus.headBranchName)" >> $env:GITHUB_ENV
 
     - name: Create branch
+      if: env.HAS_CHANGES == 'true'
       env:
         GITHUB_TOKEN: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
       run: |
