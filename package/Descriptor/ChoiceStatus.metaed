@@ -1,0 +1,2 @@
+Descriptor ChoiceStatus
+    documentation "The status of a plan choice, such as selected, recommended, or completed."
