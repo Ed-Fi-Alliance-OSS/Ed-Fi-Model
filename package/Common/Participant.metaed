@@ -1,0 +1,14 @@
+Common Participant
+    documentation "A person who took part in a graduation plan meeting, identified by a role."
+    descriptor ParticipantType
+        documentation "Role of the participant (e.g., Parent/Step-Parent/Guardian, Other Representative, Counselor, Student)."
+        is part of identity
+    descriptor ParticipationMethod
+        documentation "How the participant took part in the meeting (e.g., In Person, Phone, Video Conference)."
+        is optional
+    domain entity Staff
+        documentation "The specific Ed-Fi Staff member, when known (e.g., the counselor)."
+        is optional
+    domain entity Contact
+        documentation "The specific Ed-Fi Contact, when known (e.g., the parent/guardian)."
+        is optional

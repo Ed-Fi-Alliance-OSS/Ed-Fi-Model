@@ -1,0 +1,12 @@
+Common PlanChoice
+    documentation "A career, academic, or post-secondary selection recorded in a student’s graduation plan, with its type, name, and optional status."
+    descriptor PlanChoiceType
+        documentation "Kind of choice (Career Cluster, Major, Post-secondary Plan, Academy, …)."
+        is part of identity
+    string PlanChoiceName
+        documentation "The selected or recommended value (e.g., Health Science, Sports Medicine, Four-Year College)."
+        is part of identity
+        max length 120
+    descriptor ChoiceStatus
+        documentation "The status of the choice (e.g., selected, recommended, completed)."
+        is optional
