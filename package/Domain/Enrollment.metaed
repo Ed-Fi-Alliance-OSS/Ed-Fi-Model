@@ -15,6 +15,7 @@ For associations between a student and a school or LEA that is *not* enrollment(
     descriptor CertificationRoute
     descriptor CharterApprovalAgencyType
     descriptor CharterStatus
+    descriptor ChoiceStatus
     descriptor CitizenshipStatus
     descriptor CohortYearType
     descriptor Country
@@ -55,8 +56,14 @@ For associations between a student and a school or LEA that is *not* enrollment(
     domain entity LocalEducationAgency
     descriptor LocalEducationAgencyCategory
     descriptor MagnetSpecialProgramEmphasisSchool
+    descriptor MeetingType
     descriptor OperationalStatus
     descriptor OtherNameType
+    descriptor ParticipantType
+    descriptor ParticipationMethod
+    descriptor PlanChoiceType
+    descriptor PlanDesignation
+    descriptor PlanGoalType
     descriptor PerformanceLevel
     descriptor PersonalInformationVerification
     descriptor PrimaryLearningDeviceAccess
@@ -78,6 +85,7 @@ For associations between a student and a school or LEA that is *not* enrollment(
     domain entity StudentDemographic
     domain entity StudentDirectory
     association StudentEducationOrganizationAssociation
+    domain entity StudentGraduationPlan
     domain entity StudentIdentificationCode
     descriptor StudentIdentificationSystem
     domain entity StudentTransportation
