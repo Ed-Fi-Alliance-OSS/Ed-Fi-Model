@@ -1,0 +1,15 @@
+Common Meeting
+    documentation "A meeting held to develop, review, amend, or finalize a student’s graduation plan."
+    descriptor MeetingType
+        documentation "Type of meeting (initial planning, review, amendment, finalization)."
+        is part of identity
+    date MeetingDate
+        documentation "Date the meeting occurred."
+        is part of identity
+    string MeetingNarrative
+        documentation "Narrative notes about the meeting."
+        is optional
+        max length 2048
+    common Participant
+        documentation "Who took part in the meeting."
+        is optional collection

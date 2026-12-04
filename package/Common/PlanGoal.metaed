@@ -1,0 +1,17 @@
+Common PlanGoal
+    documentation "A career, academic, or post-secondary goal in a student’s graduation plan, with its statement and optional achievement period."
+    string GoalIdentifier
+        documentation "Identifier for the goal within the plan. Allows more than one goal of the same type."
+        is part of identity
+        max length 120
+    descriptor PlanGoalType
+        documentation "Career, academic, or post-secondary goal."
+        is required
+    string GoalDetails
+        documentation "The goal statement (e.g., Veterinarian)."
+        is required
+        max length 2048
+    common Period
+        documentation "The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional)."
+        is optional
+        role name GoalAchievementPeriod
