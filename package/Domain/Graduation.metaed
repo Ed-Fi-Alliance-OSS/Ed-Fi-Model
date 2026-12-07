@@ -15,6 +15,7 @@ Domain Graduation
     descriptor CertificationRoute
     descriptor CharterApprovalAgencyType
     descriptor CharterStatus
+    descriptor ChoiceStatus
     descriptor Country
     descriptor CreditCategory
     descriptor CreditType
@@ -41,10 +42,16 @@ Domain Graduation
     descriptor Locale
     descriptor MagnetSpecialProgramEmphasisSchool
     descriptor MediumOfInstruction
+    descriptor MeetingType
     descriptor OperationalStatus
     descriptor OtherNameType
+    descriptor ParticipantType
+    descriptor ParticipationMethod
     descriptor PerformanceLevel
     descriptor PersonalInformationVerification
+    descriptor PlanChoiceType
+    descriptor PlanDesignation
+    descriptor PlanGoalType
     domain entity PostSecondaryEvent
     descriptor PostSecondaryEventCategory
     domain entity PostSecondaryInstitution
@@ -60,6 +67,7 @@ Domain Graduation
     descriptor StateAbbreviation
     domain entity Student
     domain entity StudentAcademicRecord
+    domain entity StudentGraduationPlan
     association StudentSchoolAssociation
     descriptor Term
     descriptor TitleIPartASchoolDesignation
