@@ -12,6 +12,9 @@ Domain Entity StudentGraduationPlan
     enumeration SchoolYear
         documentation "The school year in which the plan is active."
         is part of identity
+    common PlanChoice
+        documentation "Structured selections in the plan; at least one is required."
+        is required collection
     descriptor PlanDesignation
         documentation "Whether this is the student's Primary or an Alternative plan."
         is required
@@ -28,9 +31,6 @@ Domain Entity StudentGraduationPlan
     common Meeting
         documentation "Meetings about the plan."
         is optional collection
-    common PlanChoice
-        documentation "Structured selections in the plan; at least one is required."
-        is required collection
     common PlanGoal
         documentation "Student goal statements."
         is optional collection
