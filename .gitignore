@@ -3,3 +3,4 @@ npm-debug.log
 .idea/
 **/MetaEdOutput/*
 .claude/settings.local.json
+.DS_Store
