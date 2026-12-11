@@ -109,6 +109,12 @@ Every pull request also runs ODS/API code generation on the core model and
 compiles the result, so that a model change that would break the ODS/API fails
 before merge. The workflow is `.github/workflows/on-pullrequest-codegen.yml`.
 
+The check builds against a pinned Ed-Fi-ODS commit (`ED_FI_ODS_SHA` in the
+workflow). Ed-Fi-ODS has hand-written code for some entities, such as
+authorization overrides. If a model change renames or removes one of those
+entities on purpose, the check fails until Ed-Fi-ODS is updated and
+`ED_FI_ODS_SHA` points to a commit with that update.
+
 To run the same check locally you need PowerShell 7 (`pwsh`), the .NET SDK 10
 or later, and a clone of
 [Ed-Fi-ODS](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS) in a folder named
