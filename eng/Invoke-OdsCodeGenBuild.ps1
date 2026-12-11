@@ -17,8 +17,9 @@
     scripts, DatabaseViews.generated.json).
 
     The Ed-Fi-ODS checkout is modified. In CI it is discarded after the run.
-    Locally, the script stops if that folder already has changes, unless you
-    pass -Force. To undo the changes afterwards, run:
+    Locally, the script stops if that folder already has changes, or if git
+    can't check it (for example, it is not a git clone), unless you pass
+    -Force. To undo the changes afterwards, run:
     git -C <Ed-Fi-ODS> checkout -- Application/EdFi.Ods.Standard
 
 .PARAMETER EdFiOdsPath
@@ -36,7 +37,8 @@
     Version of the EdFi.Suite3.Ods.CodeGen tool. Pinned; change it here only.
 
 .PARAMETER Force
-    Run even if the Ed-Fi-ODS EdFi.Ods.Standard folder has local changes.
+    Run even if the Ed-Fi-ODS EdFi.Ods.Standard folder has local changes, or
+    if git can't check it.
 
 .PARAMETER WarningsNotAsErrors
     Optional. Warning codes (for example NU1902) that should not fail the
@@ -160,10 +162,17 @@ foreach ($source in $CopyMap.Keys) {
     }
 }
 
-# Local safety: do not overwrite someone's work in Ed-Fi-ODS.
+# Local safety: do not overwrite someone's work in Ed-Fi-ODS. If git can't
+# tell (git is missing, or the folder is not a git clone), stop as well.
 if (-not $Force) {
+    if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
+        throw "git was not found, so the script can't check '$EdFiOdsPath' for local changes. Install git, or pass -Force to overwrite its files anyway."
+    }
     $status = & git -C $EdFiOdsPath status --porcelain -- $StandardProject 2>$null
-    if ($LASTEXITCODE -eq 0 -and $status) {
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not check '$EdFiOdsPath' for local changes (git exit code $LASTEXITCODE). Use a git clone of Ed-Fi-ODS, or pass -Force to overwrite its files anyway."
+    }
+    if ($status) {
         throw "Ed-Fi-ODS has local changes under '$StandardProject'. Commit or discard them, or pass -Force to overwrite them."
     }
 }
