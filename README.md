@@ -105,6 +105,35 @@ Example output:
 {"level":"info","message":"Done in \u001b[32m6.51s\u001b[39m."}
 ```
 
+### Checking the Model with ODS/API Code Generation
+
+Every pull request also runs ODS/API code generation on the core model and
+compiles the result, so that a model change that would break the ODS/API fails
+before merge. The workflow is `.github/workflows/on-pullrequest-codegen.yml`.
+
+The check builds against a pinned Ed-Fi-ODS commit (`ED_FI_ODS_SHA` in the
+workflow). Ed-Fi-ODS has hand-written code for some entities, such as
+authorization overrides. If a model change renames or removes one of those
+entities on purpose, the check fails until Ed-Fi-ODS is updated and
+`ED_FI_ODS_SHA` points to a commit with that update.
+
+To run the same check locally you need PowerShell 7 (`pwsh`), the .NET SDK 10
+or later, and a clone of
+[Ed-Fi-ODS](https://github.com/Ed-Fi-Alliance-OSS/Ed-Fi-ODS) in a folder named
+`Ed-Fi-ODS` next to this repository. Then run:
+
+```shell
+npm start
+pwsh ./eng/Invoke-OdsCodeGenBuild.ps1
+```
+
+The script overwrites the Data Standard 6.2.0 artifacts in your Ed-Fi-ODS
+clone, so use a clone without local changes there. To undo the changes:
+
+```shell
+git -C ../Ed-Fi-ODS checkout -- Application/EdFi.Ods.Standard
+```
+
 ## Legal Information
 
 Copyright (C) 2026 Ed-Fi Alliance, LLC. All rights reserved.
