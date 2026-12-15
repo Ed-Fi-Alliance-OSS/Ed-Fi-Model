@@ -1,5 +1,5 @@
 Domain Entity CourseTranscript
-    deprecated "This entity is scheduled for removal by DS v9.0. Users of this element are advised to use the extension StudentCourseTranscript instead."
+    deprecated "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
     documentation "This entity is the final record of a student's performance in their courses at the end of a semester or school year."
     descriptor CourseAttemptResult
         documentation "The result from the student's attempt to take the course."
